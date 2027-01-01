@@ -104,3 +104,37 @@ and govinfo. Court opinions were read on CourtListener, which republishes them.
 **What this means for the bot:** it has no consent step. The code gives no recording notice, asks nobody, and
 includes measures to hide that it is automated (`bot/stealth.py`). Safe practice for any tool: say at the start
 that the call is recorded, get a clear yes from everyone, ask again when someone joins late, and stop if anyone objects.
+
+## M5: verdict. DONE
+
+**Make it private now. Do not revive it. Archive it once it is private.**
+
+| | MeetScribe | Otter | Fireflies | Zoom |
+|---|---|---|---|---|
+| Works today | Transcriber only, after a fix; app does not start | Yes | Yes | Yes |
+| Platforms | Webex, Zoom, Meet (joining UNVERIFIED) | Zoom, Teams, Meet | Zoom, Meet, Teams, **Webex** | Zoom; summaries also for Meet and Teams |
+| Speaker names | No; merged two voices in the test | Yes | Speaker analytics listed | UNVERIFIED |
+| Summaries and action items | No | Yes | Yes (limited on free plan) | Yes (limited on free plan) |
+| Consent help | None | Recording-disclaimer email and Teams permission capture listed; plan availability not checked | Email before the meeting and chat message on joining | In-product notices |
+| Cost | Free, plus your upkeep | Free tier; paid from $8.33 a month, billed yearly | Free tier; paid from $10 a month, billed yearly | Limited free; Pro $14.16 a month, billed yearly |
+
+Sources: [Otter pricing](https://otter.ai/pricing), [Fireflies pricing](https://fireflies.ai/pricing),
+[Fireflies on Webex](https://guide.fireflies.ai/articles/9051677570-how-to-invite-fireflies-to-a-webex-meeting),
+[Fireflies notices](https://fireflies.ai/blog/how-to-invite-the-fireflies-ai-notetaker),
+[Zoom summaries](https://zoom.com/en/products/ai-assistant/features/ai-note-taking/meeting-summary),
+[Zoom AI controls](https://library.zoom.com/ai/ai-whitepaper/administrative-controls).
+Vendor claims were read, not tested. Which plan the owner has was not confirmed.
+
+Why:
+
+- **Private:** the files and history hold personal details, and the recording workflow would publish
+  meeting links, audio and transcripts while the repository is public.
+- **Not revive:** six faults, no tests, no login, no consent step, and page selectors that need constant upkeep.
+  Fireflies already covers Webex, which was this project's main advantage.
+- **Worth keeping:** the transcriber. It was word-perfect on clean synthetic audio and runs locally, so audio
+  need not go to a vendor. A small "transcribe a file I already have permission to use" tool is the only part worth reusing.
+
+Order matters: change visibility first, then archive, because an archived repository is read-only.
+Going private does not recall copies that others have already made.
+
+Nothing was made private, archived, deleted or rewritten in this run. Those are the owner's decisions.
