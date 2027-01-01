@@ -80,3 +80,27 @@ More faults found:
 
 Not tested: joining Webex, Zoom or Google Meet. The rules of this run forbid joining a meeting, so whether
 the bot can still get into one is **UNVERIFIED**. Those page selectors were last changed in March 2026.
+
+## M4: Florida consent and recording law. DONE
+
+Research notes, not legal advice. Statutes were read on the Florida Legislature's site (2026 Florida Statutes)
+and govinfo. Court opinions were read on CourtListener, which republishes them.
+
+| Point | Source |
+|---|---|
+| **Everyone must agree first.** Recording a wire, oral or electronic communication is lawful for a private person when "all of the parties to the communication have given prior consent". | [s. 934.03(2)(d)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0900-0999/0934/Sections/0934.03.html) |
+| A "wire communication" is a transfer containing the human voice, carried even partly by wire or cable. | [s. 934.02(1), (18)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0900-0999/0934/Sections/0934.02.html) |
+| Breaking the rule is generally a third-degree felony: up to 5 years in prison and a $5,000 fine. | [s. 934.03(4)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0900-0999/0934/Sections/0934.03.html), [s. 775.082(3)(e)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0775/Sections/0775.082.html), [s. 775.083(1)(c)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0775/Sections/0775.083.html) |
+| A recorded person can sue for actual damages (at least $100 a day or $1,000, whichever is higher), punitive damages and attorney's fees. | [s. 934.10(1)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0900-0999/0934/Sections/0934.10.html) |
+| An unlawful recording generally cannot be used as evidence in Florida proceedings. | [s. 934.06](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0900-0999/0934/Sections/0934.06.html) |
+| Federal law needs only one party's consent, unless the purpose is a crime or tort. Meeting the federal rule does not meet Florida's: relying on it is expressly excluded from Florida's good-faith defense. | [18 U.S.C. 2511(2)(d)](https://www.govinfo.gov/link/uscode/18/2511), [s. 934.10(2)(c)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0900-0999/0934/Sections/0934.10.html) |
+| For in-person speech, the law protects only a reasonable expectation of privacy. That test comes from the definition of "oral communication". Do not assume it excuses recording an online call. | [State v. Inciarrano, 473 So. 2d 1272 (Fla. 1985)](https://www.courtlistener.com/opinion/1093944/state-v-inciarrano/) |
+| Recording from another state: Florida appeal courts disagree on whether that alone lets someone be sued in Florida. | No: [Kountze v. Kountze, 996 So. 2d 246 (2d DCA 2008)](https://www.courtlistener.com/opinion/1717488/kountze-v-kountze/). Yes: [France v. France, 90 So. 3d 860 (5th DCA 2012)](https://www.courtlistener.com/opinion/5059727/france-v-france/) |
+| A bot being visible in the participant list may not prove consent. A federal court in California declined to infer it at an early stage, when considering a Washington State claim. It is not a Florida ruling or a finding of liability. | [In re Otter.AI Privacy Litigation, order of Aug. 13, 2026](https://www.govinfo.gov/content/pkg/USCOURTS-cand-5_25-cv-06911/pdf/USCOURTS-cand-5_25-cv-06911-1.pdf) |
+| A Florida decision applying chapter 934 to an AI meeting bot. | **UNVERIFIED**: none found in a limited search |
+| Whether staying on a call after a recording notice counts as consent in Florida. | **UNVERIFIED** |
+| Extra rules for health, employment, education or out-of-state participants. | **UNVERIFIED**: not researched |
+
+**What this means for the bot:** it has no consent step. The code gives no recording notice, asks nobody, and
+includes measures to hide that it is automated (`bot/stealth.py`). Safe practice for any tool: say at the start
+that the call is recorded, get a clear yes from everyone, ask again when someone joins late, and stop if anyone objects.
