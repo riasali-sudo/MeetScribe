@@ -31,3 +31,28 @@ Actions caches could not be checked (access refused).
 **Standing risk:** `.github/workflows/run_bot.yml` takes the meeting link as an input, prints it to the
 log, and uploads the audio (30 days) and transcript (90 days) as artifacts. In a public repository,
 other people can read those. Do not run it while this repository is public.
+
+## M2: install and tests. DONE: installs, but there are no tests and the app does not start
+
+| Check | Result |
+|---|---|
+| `pip install -r requirements.txt` (Python 3.13) | Passes |
+| `pytest` | **0 tests collected. The repository has no tests.** |
+| Known vulnerabilities (`pip-audit`) | None found |
+| `import api.main` (the dashboard and API) | **Fails** |
+| Other 11 modules | Import correctly |
+
+Faults found:
+
+1. **The dashboard and API cannot start.** `api/routes.py`, `api_download_transcript`: FastAPI rejects
+   the return annotation. It fails the same way on the newest version and on 0.109.0, the oldest the
+   project allows, so this is an original bug, not ageing.
+2. **The three dashboard pages return error 500** once fault 1 is bypassed. `api/routes.py` uses an
+   old `TemplateResponse` argument order that current Starlette no longer accepts.
+3. **The Docker build should fail.** `Dockerfile` uses Debian bookworm but installs `libasound2t64`,
+   which bookworm does not have. Confirmed from Debian's package index; the build itself was not run.
+4. **No login.** The API listens on all interfaces, allows any origin, and lets anyone who can reach
+   it read or delete transcripts and send a bot to a meeting.
+
+In a scratch copy with faults 1 and 2 patched, 13 of 13 smoke requests behaved as expected
+(pages, search, three download formats, bad-format rejection, delete). Those patches are not in this branch.
