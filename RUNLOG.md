@@ -56,3 +56,27 @@ Faults found:
 
 In a scratch copy with faults 1 and 2 patched, 13 of 13 smoke requests behaved as expected
 (pages, search, three download formats, bad-format rejection, delete). Those patches are not in this branch.
+
+## M3: transcribe a generated sample. DONE, works
+
+Sample: 19 seconds of computer-generated speech, two synthetic voices, 37 words. No real person's voice.
+Audio files were kept out of the repository.
+
+| Test | Result |
+|---|---|
+| Transcribe, fresh install exactly as `requirements.txt` allows | **Fails**: `TypeError` in audio decoding |
+| Transcribe, with PyAV held below 19 (18.1.1, 17.1.0, 16.1.0 and 15.1.0 open audio; 15.1.0 used for the full run) | **0 word errors in 37**, about 5 seconds on CPU, `small` model |
+| Full chain: local web page in Chromium, virtual sink, project recorder, transcriber | **0 word errors in 37** |
+| Same chain without the `PULSE_SERVER` variable | **Silent recording, no error raised** |
+| Tell the two voices apart | **Fails**: both labelled "Speaker 1" despite a 3-second gap |
+
+More faults found:
+
+5. **A fresh install cannot transcribe.** `requirements.txt` has no upper limits. The newest PyAV (19.2.0)
+   dropped an option that faster-whisper 1.2.1 uses.
+6. **Recordings can be silently empty.** In this test environment Chromium reached the virtual sink only when
+   `PULSE_SERVER` was set. The GitHub workflow sets it; `docker-entrypoint.sh`
+   and `scripts/start_virtual_devices.sh` do not. Not tested inside Docker.
+
+Not tested: joining Webex, Zoom or Google Meet. The rules of this run forbid joining a meeting, so whether
+the bot can still get into one is **UNVERIFIED**. Those page selectors were last changed in March 2026.
